@@ -332,6 +332,130 @@ html,body{overflow-x:clip}
 @media(max-width:480px){.logo{font-size:13.5px;gap:7px;flex:none}.logo svg{width:28px;height:28px}.menubtn .mtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.menubtn{padding:0;width:46px;justify-content:center}}
 @media(max-width:345px){.logo{font-size:0;gap:0}}
 @media(max-width:760px){.toast{bottom:auto;top:74px}.toast span{white-space:nowrap}}
+
+/* === Mizzle-inspired Clothing Rail Showcase === */
+.rail-stage{position:relative;margin-top:8px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,#faf6ef 0%,#f0e8db 100%);padding:22px clamp(16px,3vw,34px) 24px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(17,19,38,.18);min-height:540px;display:flex;flex-direction:column;justify-content:space-between}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rail-stage{background:linear-gradient(180deg,#161b36 0%,#0f1328 100%);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}}
+:root[data-theme=dark] .rail-stage{background:linear-gradient(180deg,#161b36 0%,#0f1328 100%);box-shadow:0 24px 60px -24px rgba(0,0,0,.65)}
+.rs-top{position:relative;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.rs-kicker{font:700 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.rs-back{display:none;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:border-color .25s,background .25s,transform .25s}
+.rs-back:hover{border-color:var(--ink);transform:translateX(-2px)}
+.rail-stage.is-inspect .rs-kicker{display:none}
+.rail-stage.is-inspect .rs-back{display:inline-flex}
+.rs-brand{display:inline-flex;align-items:center;justify-content:center;padding:8px 20px;border-radius:999px;background:var(--blue);color:var(--bone);border:1.5px solid var(--ink);font:900 13px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 var(--ink)}
+.rs-bag{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;transition:background .25s,color .25s,transform .25s}
+.rs-bag:hover{background:var(--ink);color:var(--bg)}
+.rs-bag.pop{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
+
+/* Horizontal rail + garments */
+.rs-main{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:390px;margin:14px 0 10px}
+.rs-rail-wrap{position:relative;width:100%;padding-top:26px;padding-bottom:16px;transition:opacity .45s var(--e),transform .55s var(--e),filter .45s var(--e)}
+.rail-stage.is-inspect .rs-rail-wrap{opacity:.22;transform:scale(.93) translateY(-8px);filter:saturate(.7);pointer-events:none}
+.rs-rod{position:relative;height:6px;width:100%;border-radius:999px;background:linear-gradient(180deg,#5b544c 0%,#262220 55%,#141214 100%);box-shadow:0 6px 14px rgba(17,19,38,.22);z-index:2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rs-rod{background:linear-gradient(180deg,#9aa2c9 0%,#4e567d 55%,#2b3152 100%)}}
+:root[data-theme=dark] .rs-rod{background:linear-gradient(180deg,#9aa2c9 0%,#4e567d 55%,#2b3152 100%)}
+.rs-rod::before,.rs-rod::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:7px;height:26px;border-radius:4px;background:linear-gradient(90deg,#1a1718,#575049,#1a1718);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.rs-rod::before{left:-2px}.rs-rod::after{right:-2px}
+.rs-track{position:relative;z-index:3;display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,1.2vw,16px);padding:0 clamp(14px,3vw,36px);margin-top:-2px;min-height:330px}
+.rs-item{position:relative;flex:0.85 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;overflow:visible;border:0;background:transparent;padding:0;color:inherit;cursor:pointer;transition:flex-grow .5s var(--e),z-index .1s;z-index:1;-webkit-tap-highlight-color:transparent}
+.rs-item.is-active{flex:1.85 1 0;z-index:8}
+.rs-item:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:16px}
+.rs-body{position:relative;width:235px;flex:none;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0%;transform:perspective(950px) rotateY(-54deg) scaleX(.68) scale(.96);transition:transform .52s var(--e),filter .4s var(--e);filter:drop-shadow(0 14px 16px rgba(17,19,38,.14))}
+.rs-item.is-active .rs-body{transform:perspective(950px) rotateY(0deg) scaleX(1) scale(1.06) translateY(4px);filter:drop-shadow(0 22px 26px rgba(17,19,38,.24));animation:rsSway 3.6s ease-in-out infinite}
+@keyframes rsSway{0%,100%{transform:perspective(950px) rotateY(0deg) scaleX(1) scale(1.06) translateY(4px) rotate(0deg)}35%{transform:perspective(950px) rotateY(0deg) scaleX(1) scale(1.06) translateY(4px) rotate(1.1deg)}70%{transform:perspective(950px) rotateY(0deg) scaleX(1) scale(1.06) translateY(4px) rotate(-0.9deg)}}
+.rs-hanger{width:118px;height:auto;display:block;margin-top:-13px;position:relative;z-index:1;pointer-events:none;color:#1b1817}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rs-hanger{color:#cbd2f0}}
+:root[data-theme=dark] .rs-hanger{color:#cbd2f0}
+.rs-garment{width:235px;height:282px;object-fit:contain;display:block;margin-top:-36px;position:relative;z-index:2;pointer-events:none;user-select:none}
+.rs-hero-hang .rs-garment{width:100%;height:auto;margin-top:-18%}
+.rs-shadow{position:absolute;left:12%;right:12%;bottom:6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(17,19,38,.14),transparent 75%);pointer-events:none;z-index:1}
+
+/* Rail bottom bar (resting state) */
+.rs-foot{position:relative;z-index:12;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent);transition:opacity .3s var(--e),transform .3s var(--e)}
+.rail-stage.is-inspect .rs-foot{opacity:0;pointer-events:none;transform:translateY(8px);position:absolute;left:24px;right:24px;bottom:20px}
+.rs-meta h3{font-size:clamp(22px,2.8vw,32px);font-stretch:118%;line-height:1.05;letter-spacing:-.02em;margin:0}
+.rs-meta .rs-sub{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:15px;color:var(--mut);font-weight:500}
+.rs-meta .rs-price{font-weight:800;color:var(--ink);font-size:17px}
+.rs-view{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 12px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.rs-view:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
+
+/* Inspect / Spotlight overlay (Mizzle t=3s..6s) */
+.rs-inspect{position:absolute;inset:0;z-index:10;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(18px,4vw,48px);padding:4px clamp(8px,2vw,24px);opacity:0;pointer-events:none;transform:translateY(14px) scale(.98);transition:opacity .42s var(--e),transform .48s var(--e)}
+.rail-stage.is-inspect .rs-inspect{opacity:1;pointer-events:auto;transform:none}
+.rs-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rs-hero-hang{position:relative;width:min(330px,82%);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0%;animation:rsHeroSway 4.8s ease-in-out infinite}
+@keyframes rsHeroSway{0%,100%{transform:rotate(0deg)}40%{transform:rotate(.9deg)}75%{transform:rotate(-.8deg)}}
+.rs-hero-hang .rs-hanger{width:54%;max-width:168px;margin-top:0}
+.rs-hero-hang .rs-garment{width:100%;margin-top:-18%;filter:drop-shadow(0 28px 34px rgba(17,19,38,.26))}
+/* Signature hanging swing price tag */
+.rs-tag{position:absolute;top:10%;right:4%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0%;animation:rsTagSwing 3.4s ease-in-out infinite;z-index:6;pointer-events:none}
+@keyframes rsTagSwing{0%,100%{transform:rotate(6deg)}50%{transform:rotate(12deg)}}
+.rs-tag-str{width:1.5px;height:44px;background:var(--ink);opacity:.65}
+.rs-tag-card{position:relative;width:44px;height:80px;border-radius:8px;background:#171316;color:#f4f1ea;display:grid;place-items:center;box-shadow:0 12px 22px rgba(17,19,38,.28);border:1px solid rgba(255,255,255,.14)}
+.rs-tag-card::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--bg)}
+.rs-tag-card span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 17px/1 Archivo,sans-serif;letter-spacing:.04em;margin-top:10px;color:#ffd25a}
+
+/* Right product detail panel */
+.rs-panel{display:flex;flex-direction:column;align-items:flex-start;max-width:380px}
+.rs-eyebrow{font:700 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rs-eyebrow{color:#9fb0ff}}
+:root[data-theme=dark] .rs-eyebrow{color:#9fb0ff}
+.rs-panel h3{font-size:clamp(28px,3.6vw,42px);font-stretch:118%;line-height:1.02;letter-spacing:-.025em;margin:0}
+.rs-desc{margin:8px 0 20px;font-size:16px;color:var(--mut);line-height:1.45}
+.rs-sizes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.rs-sizes button{min-width:54px;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px/1 Inter,sans-serif;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.rs-sizes button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.rs-sizes button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rs-add{width:100%;max-width:310px;min-height:54px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:800 14px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,transform .25s,box-shadow .25s;box-shadow:0 10px 24px -10px rgba(17,19,38,.45)}
+.rs-add:hover{background:var(--blue);color:#fff;transform:translateY(-1px)}
+.rs-add.done{background:var(--red);color:#fff}
+.rs-pager{display:flex;align-items:center;gap:22px;margin-top:22px}
+.rs-nav{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;transition:background .22s,color .22s,transform .22s}
+.rs-nav:hover{background:var(--ink);color:var(--bg);transform:scale(1.05)}
+.rs-nav svg{width:18px;height:18px}
+.rs-count{font:600 13px/1 Inter,sans-serif;letter-spacing:.1em;font-variant-numeric:tabular-nums;color:var(--mut)}
+.rs-hint{font-size:12px;color:var(--mut);margin-top:12px;display:flex;align-items:center;gap:6px}
+
+/* Cart thumbnail image */
+.itm .sq img{width:84%;height:84%;object-fit:contain;display:block}
+
+/* Mobile rail responsiveness (<= 760px) */
+@media(max-width:760px){
+.rail-stage{padding:14px 12px 18px;border-radius:22px;min-height:0}
+.rs-top{gap:6px}
+.rs-kicker{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.rs-brand{padding:6px 11px;font-size:10px;white-space:nowrap;letter-spacing:.04em}
+.rs-bag{min-height:34px;padding:0 10px;font-size:10px;white-space:nowrap;gap:5px}
+.rs-back{min-height:34px;padding:0 10px 0 8px;font-size:10px;white-space:nowrap}
+.rs-main{min-height:255px;margin:8px 0 8px}
+.rs-track{padding:0 8px;gap:0;min-height:225px}
+.rs-item{flex:0.55 1 0}
+.rs-item.is-active{flex:2.4 1 0}
+.rs-body{width:170px;transform:perspective(720px) rotateY(-64deg) scaleX(.52) scale(.92)}
+.rs-hanger{width:88px;margin-top:-10px}
+.rs-garment{width:170px;height:204px;margin-top:-26px}
+.rs-item.is-active .rs-body{transform:perspective(720px) rotateY(0deg) scaleX(1) scale(1.04) translateY(2px)}
+.rs-foot{flex-direction:column;align-items:stretch;gap:12px}
+.rs-view{justify-content:center;width:100%}
+.rail-stage.is-inspect .rs-main{min-height:540px;align-items:flex-start}
+.rail-stage.is-inspect .rs-rail-wrap{position:absolute;top:0;left:0;right:0;opacity:.18;transform:scale(.9)}
+.rs-inspect{position:relative;grid-template-columns:1fr;gap:14px;padding:8px 2px 4px;text-align:center}
+.rail-stage:not(.is-inspect) .rs-inspect{position:absolute;inset:0;height:0;overflow:hidden;padding:0}
+.rs-hero-hang{width:min(230px,68vw)}
+.rs-tag{top:8%;right:2%}
+.rs-tag-str{height:30px}
+.rs-tag-card{width:38px;height:68px}
+.rs-tag-card span{font-size:14px}
+.rs-panel{align-items:center;max-width:none;width:100%}
+.rs-desc{margin:6px 0 14px;font-size:14px}
+.rs-sizes{justify-content:center;gap:8px;margin-bottom:14px}
+.rs-sizes button{min-width:50px;min-height:44px}
+.rs-add{max-width:none}
+.rs-pager{justify-content:center;margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.rs-item.is-active .rs-body,.rs-hero-hang,.rs-tag{animation:none!important}}
+
 </style></head><body>
 <div id="prog"></div>
 <div class="preview">Preview site: products and prices are a preview, and nothing can be bought yet.</div>
@@ -364,10 +488,48 @@ html,body{overflow-x:clip}
 <section class="band" id="shop">
 <div class="giant" aria-hidden="true" data-drift="-0.25">The drop <span class="it">The drop</span> The drop</div>
 <div class="wrap">
-<div class="head"><h2 class="rv">Shop <em>Drop 001</em></h2><p class="rv" style="--d:.1s">Pick a colour, pick a size. Dog sizes go by neck, so the size finder further down can help.</p></div>
+<div class="head"><h2 class="rv">Shop <em>Drop 001</em></h2><p class="rv" style="--d:.1s">Hover or tap any dog sweater or shirt on the rail to turn it forward, then click to inspect, pick a size and add to your bag.</p></div>
 <div class="tabs rv" id="tabs"></div>
-<div class="grid" id="grid"></div>
-<p class="note">Sample products, prices and stock for the mockup. The cart charges nothing.</p>
+<div class="rail-stage rv" id="railStage" aria-label="Drop 001 clothing rail showcase">
+  <div class="rs-top">
+    <span class="rs-kicker" id="rsKicker">DROP 001 · 06 PIECES</span>
+    <button class="rs-back" id="rsBack" type="button" aria-label="Back to clothing rail">← Rail</button>
+    <span class="rs-brand">Beanz Supply</span>
+    <button class="rs-bag" id="rsBag" type="button" aria-label="Open bag">Bag <span id="rsBagCount">00</span></button>
+  </div>
+  <div class="rs-main" id="rsMain">
+    <div class="rs-rail-wrap" id="rsRailWrap">
+      <div class="rs-rod" aria-hidden="true"></div>
+      <div class="rs-track" id="rsTrack" role="listbox" aria-label="Hanging dog sweaters and shirts"></div>
+      <div class="rs-shadow" aria-hidden="true"></div>
+    </div>
+    <div class="rs-inspect" id="rsInspect" aria-hidden="true">
+      <div class="rs-hero">
+        <div class="rs-hero-hang" id="rsHeroHang"></div>
+      </div>
+      <div class="rs-panel" id="rsPanel">
+        <span class="rs-eyebrow" id="rsEyebrow">Dog sweater · 14 left</span>
+        <h3 id="rsTitle">Cobalt Cable Sweater</h3>
+        <p class="rs-desc" id="rsDesc">Chunky cable-knit crewneck · Electric cobalt blue</p>
+        <div class="rs-sizes" id="rsSizes" role="group" aria-label="Choose dog size"></div>
+        <button class="rs-add" id="rsAdd" type="button">Add to bag</button>
+        <div class="rs-pager">
+          <button class="rs-nav" id="rsPrev" type="button" aria-label="Previous garment"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="rs-count" id="rsCount">01 / 06</span>
+          <button class="rs-nav" id="rsNext" type="button" aria-label="Next garment"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rs-foot" id="rsFoot">
+    <div class="rs-meta">
+      <h3 id="rsFootName">Cobalt Cable Sweater</h3>
+      <div class="rs-sub"><span class="rs-price" id="rsFootPrice">$42</span><span id="rsFootMeta">Dog sweater · 14 left</span></div>
+    </div>
+    <button class="rs-view" id="rsViewBtn" type="button">View the piece →</button>
+  </div>
+</div>
+<p class="note">Sample Drop 001 dog sweaters &amp; shirts for the mockup. The bag charges nothing.</p>
 </div></section>
 
 <section class="look" id="look"><div class="track" id="track"><div class="stick">
@@ -458,41 +620,103 @@ htee:(c,a)=>`<svg viewBox="0 0 200 200"><path d="M74 26 Q100 40 126 26 L174 48 L
 cap:(c,a)=>`<svg viewBox="0 0 200 200"><path d="M40 118 Q40 52 100 50 Q160 52 160 118Z" fill="${c}"/><path d="M70 60 Q100 52 100 118 M130 60 Q100 52 100 118" stroke="rgba(0,0,0,.12)" stroke-width="3" fill="none"/><path d="M30 118 Q100 106 186 122 Q150 146 100 138 Q50 134 30 118Z" fill="${c}" style="filter:brightness(.82)"/><circle cx="100" cy="52" r="6" fill="${a}"/><text x="100" y="100" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="${a}">BEANZ</text></svg>`};
 const COL={Cobalt:'#1f3cff',Bone:'#f4f1ea',Tomato:'#ff4b2b',Ink:'#111326'};
 const ACC={Cobalt:'#f4f1ea',Bone:'#1f3cff',Tomato:'#f4f1ea',Ink:'#ff4b2b'};
-const BG={Cobalt:'#d9dfff',Bone:'#2a2f55',Tomato:'#ffdcd3',Ink:'#ffd0c4'};
+const BG={Cobalt:'#d9dfff',Bone:'#e9e3d5',Tomato:'#ffdcd3',Ink:'#d6d9e8'};
 const P=[
-{id:'b1',cat:'Bandanas',name:'Star Bandana',art:'band',price:16,left:23,tag:'Best seller',cols:['Tomato','Cobalt','Bone'],sizes:['XS','S','M','L']},
-{id:'b2',cat:'Bandanas',name:'Treat Fund Bandana',art:'band',price:18,left:9,tag:'Almost gone',hot:1,cols:['Ink','Bone'],sizes:['XS','S','M','L']},
-{id:'t1',cat:'Dog tees',name:'Supply Co. Dog Tee',art:'dtee',price:24,left:31,cols:['Cobalt','Bone','Tomato'],sizes:['XS','S','M','L']},
-{id:'t2',cat:'Dog tees',name:'Headliner Dog Tee',art:'dtee',price:24,left:18,cols:['Ink','Tomato'],sizes:['XS','S','M']},
-{id:'h1',cat:'Hoodies',name:'001 Dog Hoodie',art:'hood',price:38,left:12,tag:'Drop 001',cols:['Cobalt','Ink'],sizes:['XS','S','M','L']},
-{id:'h2',cat:'Hoodies',name:'Rent Is Due Hoodie',art:'hood',price:38,left:6,tag:'Almost gone',hot:1,cols:['Tomato','Bone'],sizes:['XS','S','M']},
-{id:'u1',cat:'For humans',name:'Face Logo Tee',art:'htee',price:30,left:40,cols:['Bone','Cobalt','Ink'],sizes:['S','M','L','XL','2XL']},
-{id:'u2',cat:'For humans',name:'Beanz Dad Cap',art:'cap',price:28,left:22,cols:['Cobalt','Ink','Bone'],sizes:['One size']}];
-const st={};P.forEach(p=>st[p.id]={c:p.cols[0],s:p.sizes.length>1?p.sizes[1]:p.sizes[0]});
-const cats=['All',...new Set(P.map(p=>p.cat))];let cat='All';
-const arrow='<span class="ar"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>';
-const lb=t=>`<span class="lb"><span>${t}</span><span>${t}</span></span>`;
+{id:'s1',cat:'Dog sweaters',name:'Cobalt Cable Sweater',sub:'Chunky cable-knit crewneck · Cobalt blue',img:'assets/garments/sweater-cobalt.webp',color:'Cobalt',price:42,left:14,sizes:['XS','S','M','L']},
+{id:'s2',cat:'Dog sweaters',name:'Bone Waffle Sweater',sub:'Heavyweight waffle knit · Varsity cobalt trim',img:'assets/garments/sweater-bone.webp',color:'Bone',price:40,left:19,sizes:['XS','S','M','L']},
+{id:'s3',cat:'Dog sweaters',name:'Tomato Varsity Sweater',sub:'Plush knit crewneck · Double sleeve stripe',img:'assets/garments/sweater-tomato.webp',color:'Tomato',price:44,left:8,sizes:['XS','S','M','L']},
+{id:'t1',cat:'Dog shirts',name:'001 Ringer Dog Shirt',sub:'Boxy heavyweight cotton · Cobalt ringer trim',img:'assets/garments/shirt-bone.webp',color:'Bone',price:26,left:27,sizes:['XS','S','M','L']},
+{id:'t2',cat:'Dog shirts',name:'Midnight Raglan Shirt',sub:'Washed ink cotton jersey · Tomato raglan sleeves',img:'assets/garments/shirt-ink.webp',color:'Ink',price:28,left:16,sizes:['XS','S','M','L']},
+{id:'t3',cat:'Dog shirts',name:'Park Stripe Dog Shirt',sub:'Yarn-dyed cobalt & bone stripe · Ribbed crew',img:'assets/garments/shirt-stripe.webp',color:'Cobalt',price:26,left:21,sizes:['XS','S','M','L']}];
+const st={};P.forEach(p=>st[p.id]={c:p.color,s:'S'});
+const cats=['All','Dog sweaters','Dog shirts'];let cat='All';
+let activeIdx=1,inspecting=false;
+const filtered=()=>P.filter(p=>cat==='All'||p.cat===cat);
+const HANGER='<svg class="rs-hanger" viewBox="0 0 180 76" aria-hidden="true"><path d="M90 25V17c0-7.5 6-13 12.5-13 6 0 10.5 4.2 10.5 9.5 0 4.5-3.2 7.5-7 9" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><path d="M90 24L18 58c-5 2.4-4.5 9.5 1 11h142c5.5-1.5 6-8.6 1-11L90 24z" fill="currentColor"/><path d="M32 61h116" stroke="rgba(255,255,255,.16)" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
 const movePill=()=>{const b=$('tabs').querySelector('[aria-pressed=true]'),p=$('tabs').querySelector('.pill');if(b&&p){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}};
 const drawTabs=()=>{$('tabs').innerHTML='<i class="pill"></i>'+cats.map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');movePill()};
-const card=(p,i)=>{const s=st[p.id],n=P.indexOf(p)+1;return `<article class="card wipe" data-id="${p.id}" style="--d:${(i%4)*.09}s">
-<div class="pic" style="--c:${BG[s.c]}">${p.tag?`<span class="tag${p.hot?' hot':''}">${p.tag}</span>`:''}<span class="num">No. ${String(n).padStart(2,'0')}</span>${art[p.art](COL[s.c],ACC[s.c])}</div>
-<h3>${p.name}</h3><div class="row"><span class="price">$${p.price}</span><span class="left">${p.left} left</span></div>
-<div class="sw">${p.cols.map(c=>`<button data-col="${c}" aria-label="${c}" title="${c}" aria-pressed="${c===s.c}" style="background:${COL[c]}"></button>`).join('')}</div>
-<div class="sizes">${p.sizes.map(z=>`<button data-size="${z}" aria-pressed="${z===s.s}">${z}</button>`).join('')}</div>
-<button class="btn ink add">${lb('Add to cart')}${arrow}</button></article>`};
-const drawGrid=()=>{$('grid').innerHTML=P.filter(p=>cat==='All'||p.cat===cat).map(card).join('');watch()};
+
+const railStage=$('railStage'),rsTrack=$('rsTrack'),rsInspect=$('rsInspect');
+const pad2=n=>String(n).padStart(2,'0');
+
+function syncRailFoot(){
+  const list=filtered();if(!list.length)return;
+  activeIdx=Math.max(0,Math.min(activeIdx,list.length-1));
+  const p=list[activeIdx];
+  $('rsKicker').textContent=matchMedia('(max-width:520px)').matches?'DROP 001':`DROP 001 · ${pad2(list.length)} PIECES`;
+  $('rsFootName').textContent=p.name;
+  $('rsFootPrice').textContent='$'+p.price;
+  $('rsFootMeta').textContent=`${p.cat.replace(/s$/,'')} · ${p.left} left`;
+  rsTrack.querySelectorAll('.rs-item').forEach((el,i)=>{
+    const on=i===activeIdx;
+    el.classList.toggle('is-active',on);
+    el.setAttribute('aria-selected',on?'true':'false');
+  });
+}
+
+function renderInspect(){
+  const list=filtered();if(!list.length)return;
+  activeIdx=Math.max(0,Math.min(activeIdx,list.length-1));
+  const p=list[activeIdx],s=st[p.id];
+  $('rsHeroHang').innerHTML=`${HANGER}<img class="rs-garment" src="${p.img}" alt="${p.name}"><div class="rs-tag" aria-hidden="true"><i class="rs-tag-str"></i><div class="rs-tag-card"><span>$${p.price}</span></div></div>`;
+  $('rsEyebrow').textContent=`${p.cat.replace(/s$/,'')} · ${p.left} left`;
+  $('rsTitle').textContent=p.name;
+  $('rsDesc').textContent=p.sub;
+  $('rsSizes').innerHTML=p.sizes.map(z=>`<button type="button" data-size="${z}" aria-pressed="${z===s.s}">${z}</button>`).join('');
+  $('rsCount').textContent=`${pad2(activeIdx+1)} / ${pad2(list.length)}`;
+  const addBtn=$('rsAdd');addBtn.textContent='Add to bag';addBtn.classList.remove('done');
+  syncRailFoot();
+}
+
+function setInspect(on){
+  inspecting=on;
+  railStage.classList.toggle('is-inspect',on);
+  rsInspect.setAttribute('aria-hidden',on?'false':'true');
+  if(on){renderInspect()}else{syncRailFoot()}
+}
+
+function drawRail(){
+  const list=filtered();
+  activeIdx=Math.max(0,Math.min(activeIdx,list.length-1));
+  rsTrack.innerHTML=list.map((p,i)=>`<button type="button" class="rs-item${i===activeIdx?' is-active':''}" data-idx="${i}" role="option" aria-selected="${i===activeIdx}" aria-label="${p.name}, $${p.price}">
+    <span class="rs-body">${HANGER}<img class="rs-garment" src="${p.img}" alt="${p.name}" loading="${i<3?'eager':'lazy'}" width="600" height="720"></span>
+  </button>`).join('');
+  syncRailFoot();
+  if(inspecting)renderInspect();
+}
+
 drawTabs();addEventListener('resize',movePill);if(document.fonts)document.fonts.ready.then(movePill);
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));movePill();drawGrid()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));movePill();activeIdx=0;setInspect(false);drawRail()});
+
+/* Rail hover, click, swipe & keyboard */
+rsTrack.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||inspecting)return;const it=e.target.closest('.rs-item');if(!it)return;const idx=+it.dataset.idx;if(idx!==activeIdx){activeIdx=idx;syncRailFoot()}});
+rsTrack.addEventListener('focusin',e=>{if(inspecting)return;const it=e.target.closest('.rs-item');if(!it)return;const idx=+it.dataset.idx;if(idx!==activeIdx){activeIdx=idx;syncRailFoot()}});
+rsTrack.addEventListener('click',e=>{const it=e.target.closest('.rs-item');if(!it)return;const idx=+it.dataset.idx;
+  if(matchMedia('(max-width:760px)').matches&&idx!==activeIdx){activeIdx=idx;syncRailFoot();return}
+  activeIdx=idx;setInspect(true);
+});
+$('rsViewBtn').addEventListener('click',()=>setInspect(true));
+$('rsBack').addEventListener('click',()=>setInspect(false));
+$('rsPrev').addEventListener('click',()=>{const list=filtered();activeIdx=(activeIdx-1+list.length)%list.length;renderInspect()});
+$('rsNext').addEventListener('click',()=>{const list=filtered();activeIdx=(activeIdx+1)%list.length;renderInspect()});
+$('rsSizes').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(!b)return;const p=filtered()[activeIdx];st[p.id].s=b.dataset.size;$('rsSizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+/* Touch swipe on rail stage */
+let swX=0,swY=0;
+railStage.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;swX=e.touches[0].clientX;swY=e.touches[0].clientY},{passive:true});
+railStage.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-swX,dy=e.changedTouches[0].clientY-swY;if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.3)return;const list=filtered();activeIdx=(activeIdx+(dx<0?1:-1)+list.length)%list.length;if(inspecting)renderInspect();else syncRailFoot()},{passive:true});
+railStage.addEventListener('keydown',e=>{if(!inspecting)return;if(e.key==='ArrowRight'){$('rsNext').click()}else if(e.key==='ArrowLeft'){$('rsPrev').click()}else if(e.key==='Escape'){setInspect(false)}});
 
 /* cart */
 const CKEY='beanz-cart-v1';
 let cart=[];
-try{const raw=JSON.parse(localStorage.getItem(CKEY)||'[]');if(Array.isArray(raw))cart=raw.filter(it=>it&&P.some(p=>p.id===it.id)).map(it=>({id:it.id,c:COL[it.c]?it.c:P.find(p=>p.id===it.id).cols[0],s:String(it.s||''),q:Math.max(1,Math.min(20,parseInt(it.q)||1))}))}catch(e){cart=[]}
+try{const raw=JSON.parse(localStorage.getItem(CKEY)||'[]');if(Array.isArray(raw))cart=raw.filter(it=>it&&P.some(p=>p.id===it.id)).map(it=>({id:it.id,c:P.find(p=>p.id===it.id).color,s:String(it.s||'S'),q:Math.max(1,Math.min(20,parseInt(it.q)||1))}))}catch(e){cart=[]}
 const saveCart=()=>{try{localStorage.setItem(CKEY,JSON.stringify(cart))}catch(e){}};
 const money=n=>'$'+n.toFixed(0);
 const cartQty=()=>cart.reduce((a,it)=>a+it.q,0);
-const drawCart=()=>{const n=cartQty();$('count').textContent=n;$('openCart').setAttribute('aria-label',`Open cart, ${n} item${n===1?'':'s'}`);
-$('items').innerHTML=cart.length?cart.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="itm" data-i="${i}"><div class="sq" style="background:${BG[it.c]}">${art[p.art](COL[it.c],ACC[it.c])}</div><div><b>${p.name}</b><small>${it.c} · ${it.s}</small><small>${money(p.price)}${it.q>1?` · ${money(p.price*it.q)}`:''}</small></div><div class="rt"><div class="qty"><button data-dec="${i}" aria-label="Decrease quantity of ${p.name}">−</button><output aria-label="Quantity" data-qty="${it.q}">${it.q}</output><button data-inc="${i}" aria-label="Increase quantity of ${p.name}">+</button></div><button class="rm" data-rm="${i}" aria-label="Remove ${p.name} from cart">Remove</button></div></div>`}).join(''):'<p class="empty">Nothing here yet. Mr. Beanz is disappointed.</p>';
+const drawCart=()=>{const n=cartQty();$('count').textContent=n;$('rsBagCount').textContent=pad2(n);$('openCart').setAttribute('aria-label',`Open cart, ${n} item${n===1?'':'s'}`);$('rsBag').setAttribute('aria-label',`Open bag, ${n} item${n===1?'':'s'}`);
+$('items').innerHTML=cart.length?cart.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="itm" data-i="${i}"><div class="sq" style="background:${BG[p.color]||'#ebe6da'}"><img src="${p.img}" alt="${p.name}"></div><div><b>${p.name}</b><small>${it.c} · ${it.s}</small><small>${money(p.price)}${it.q>1?` · ${money(p.price*it.q)}`:''}</small></div><div class="rt"><div class="qty"><button data-dec="${i}" aria-label="Decrease quantity of ${p.name}">−</button><output aria-label="Quantity" data-qty="${it.q}">${it.q}</output><button data-inc="${i}" aria-label="Increase quantity of ${p.name}">+</button></div><button class="rm" data-rm="${i}" aria-label="Remove ${p.name} from cart">Remove</button></div></div>`}).join(''):'<p class="empty">Nothing here yet. Mr. Beanz is disappointed.</p>';
 $('tot').textContent=money(cart.reduce((a,it)=>a+P.find(x=>x.id===it.id).price*it.q,0));saveCart()};
 /* drawer open/close with focus trap */
 const drawer=$('drawer');let lastFocus=null;
@@ -508,11 +732,19 @@ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}e
 const toast=$('toast');let toastT=0;
 const showToast=msg=>{$('toastMsg').textContent=msg;toast.hidden=false;requestAnimationFrame(()=>toast.classList.add('show'));clearTimeout(toastT);toastT=setTimeout(()=>{toast.classList.remove('show');setTimeout(()=>{if(!toast.classList.contains('show')){toast.hidden=true}},400)},3600)};
 $('toastView').onclick=()=>{toast.classList.remove('show');toast.hidden=true;open(true)};
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id,s=st[id],b=e.target.closest('button');if(!b)return;const p=P.find(x=>x.id===id);
-if(b.dataset.col){s.c=b.dataset.col;c.querySelector('.pic').style.setProperty('--c',BG[s.c]);c.querySelector('.pic svg').outerHTML=art[p.art](COL[s.c],ACC[s.c]);c.querySelectorAll('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
-if(b.dataset.size){s.s=b.dataset.size;c.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
-if(b.classList.contains('add')){const ex=cart.find(it=>it.id===id&&it.c===s.c&&it.s===s.s);if(ex)ex.q=Math.min(20,ex.q+1);else cart.push({id,c:s.c,s:s.s,q:1});drawCart();const cb=$('openCart');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');b.innerHTML=lb('Added')+arrow;b.classList.add('done');setTimeout(()=>{b.innerHTML=lb('Add to cart')+arrow;b.classList.remove('done')},1400);
-showToast(matchMedia('(max-width:760px)').matches?'Added to cart':`Added ${p.name} · ${s.c} · ${s.s}`)}});
+
+/* Add to bag from rail inspect panel */
+$('rsAdd').addEventListener('click',()=>{
+  const p=filtered()[activeIdx],s=st[p.id];
+  const ex=cart.find(it=>it.id===p.id&&it.c===s.c&&it.s===s.s);
+  if(ex)ex.q=Math.min(20,ex.q+1);else cart.push({id:p.id,c:s.c,s:s.s,q:1});
+  drawCart();
+  const cb=$('openCart');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
+  const rb=$('rsBag');rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop');setTimeout(()=>rb.classList.remove('pop'),700);
+  const btn=$('rsAdd');btn.textContent='Added to bag ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='Add to bag';btn.classList.remove('done')},1400);
+  showToast(matchMedia('(max-width:760px)').matches?'Added to bag':`Added ${p.name} · ${s.s}`);
+});
+
 $('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.rm!==undefined)cart.splice(+d.rm,1);
 else if(d.inc!==undefined)cart[+d.inc].q=Math.min(20,cart[+d.inc].q+1);
@@ -521,7 +753,7 @@ else return;
 const idx=b.closest('.itm')?.dataset.i,kind=d.inc!==undefined?'inc':d.dec!==undefined?'dec':null;
 drawCart();
 if(kind){const row=$('items').querySelector(`.itm[data-i="${idx}"] [data-${kind}]`);(row||$('closeCart')).focus()}else $('closeCart').focus()});
-$('openCart').onclick=()=>open(true);$('closeCart').onclick=()=>open(false);$('scrim').onclick=()=>open(false);
+$('openCart').onclick=()=>open(true);$('rsBag').onclick=()=>open(true);$('closeCart').onclick=()=>open(false);$('scrim').onclick=()=>open(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))open(false)});
 $('checkout').onclick=()=>{$('coMsg').textContent=cart.length?'This is a mockup, so nothing was charged.':'Add something first.'};
 drawCart();
@@ -570,10 +802,9 @@ requestAnimationFrame(frame);
 
 /* magnetic buttons */
 if(!reduce&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
-$('grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`});
-$('grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
+}
 
-drawGrid();
+drawRail();
 
 /* mobile menu */
 const menuBtn=$('menuBtn'),mmenu=$('mmenu');
@@ -602,9 +833,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 /* size finder -> shop */
 $('shopSize').addEventListener('click',e=>{e.preventDefault();const z=$('shopSize').dataset.size||'S';
 if(cat!=='All'){cat='All';drawTabs()}
-drawGrid();
 P.forEach(p=>{if(p.sizes.includes(z))st[p.id].s=z});
-document.querySelectorAll('#grid .card').forEach(c=>{const p=P.find(x=>x.id===c.dataset.id);if(!p.sizes.includes(z))return;c.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.size===z?'true':'false'))});
+drawRail();
+if(inspecting)renderInspect();
+showToast(`Size ${z} selected for Drop 001`);
 const sh=$('shop');window.scrollTo({top:sh.getBoundingClientRect().top+scrollY-80,behavior:reduce?'auto':'smooth'});history.replaceState(null,'','#shop')});
 
 /* 3D tag */
