@@ -488,7 +488,7 @@ html,body{overflow-x:clip}
 <section class="band" id="shop">
 <div class="giant" aria-hidden="true" data-drift="-0.25">The drop <span class="it">The drop</span> The drop</div>
 <div class="wrap">
-<div class="head"><h2 class="rv">Shop <em>Drop 001</em></h2><p class="rv" style="--d:.1s">Hover or tap any dog sweater or shirt on the rail to turn it forward, then click to inspect, pick a size and add to your bag.</p></div>
+<div class="head"><h2 class="rv">Shop <em>Drop 001</em></h2><p class="rv" style="--d:.1s">Hover or tap any dog hoodie or shirt on the rail to turn it forward, then click to inspect, pick a size and add to your bag.</p></div>
 <div class="tabs rv" id="tabs"></div>
 <div class="rail-stage rv" id="railStage" aria-label="Drop 001 clothing rail showcase">
   <div class="rs-top">
@@ -500,7 +500,7 @@ html,body{overflow-x:clip}
   <div class="rs-main" id="rsMain">
     <div class="rs-rail-wrap" id="rsRailWrap">
       <div class="rs-rod" aria-hidden="true"></div>
-      <div class="rs-track" id="rsTrack" role="listbox" aria-label="Hanging dog sweaters and shirts"></div>
+      <div class="rs-track" id="rsTrack" role="listbox" aria-label="Hanging dog hoodies and shirts"></div>
       <div class="rs-shadow" aria-hidden="true"></div>
     </div>
     <div class="rs-inspect" id="rsInspect" aria-hidden="true">
@@ -508,9 +508,9 @@ html,body{overflow-x:clip}
         <div class="rs-hero-hang" id="rsHeroHang"></div>
       </div>
       <div class="rs-panel" id="rsPanel">
-        <span class="rs-eyebrow" id="rsEyebrow">Dog sweater · 14 left</span>
-        <h3 id="rsTitle">Cobalt Cable Sweater</h3>
-        <p class="rs-desc" id="rsDesc">Chunky cable-knit crewneck · Electric cobalt blue</p>
+        <span class="rs-eyebrow" id="rsEyebrow">Dog hoodie · 14 left</span>
+        <h3 id="rsTitle">Cobalt Heavyweight Hoodie</h3>
+        <p class="rs-desc" id="rsDesc">Heavyweight fleece pullover · Cobalt blue 001</p>
         <div class="rs-sizes" id="rsSizes" role="group" aria-label="Choose dog size"></div>
         <button class="rs-add" id="rsAdd" type="button">Add to bag</button>
         <div class="rs-pager">
@@ -523,13 +523,13 @@ html,body{overflow-x:clip}
   </div>
   <div class="rs-foot" id="rsFoot">
     <div class="rs-meta">
-      <h3 id="rsFootName">Cobalt Cable Sweater</h3>
-      <div class="rs-sub"><span class="rs-price" id="rsFootPrice">$42</span><span id="rsFootMeta">Dog sweater · 14 left</span></div>
+      <h3 id="rsFootName">Cobalt Heavyweight Hoodie</h3>
+      <div class="rs-sub"><span class="rs-price" id="rsFootPrice">$44</span><span id="rsFootMeta">Dog hoodie · 14 left</span></div>
     </div>
     <button class="rs-view" id="rsViewBtn" type="button">View the piece →</button>
   </div>
 </div>
-<p class="note">Sample Drop 001 dog sweaters &amp; shirts for the mockup. The bag charges nothing.</p>
+<p class="note">Sample Drop 001 dog hoodies &amp; shirts for the mockup. The bag charges nothing.</p>
 </div></section>
 
 <section class="look" id="look"><div class="track" id="track"><div class="stick">
@@ -622,14 +622,14 @@ const COL={Cobalt:'#1f3cff',Bone:'#f4f1ea',Tomato:'#ff4b2b',Ink:'#111326'};
 const ACC={Cobalt:'#f4f1ea',Bone:'#1f3cff',Tomato:'#f4f1ea',Ink:'#ff4b2b'};
 const BG={Cobalt:'#d9dfff',Bone:'#e9e3d5',Tomato:'#ffdcd3',Ink:'#d6d9e8'};
 const P=[
-{id:'s1',cat:'Dog sweaters',name:'Cobalt Cable Sweater',sub:'Chunky cable-knit crewneck · Cobalt blue',img:'assets/garments/sweater-cobalt.webp',color:'Cobalt',price:42,left:14,sizes:['XS','S','M','L']},
-{id:'s2',cat:'Dog sweaters',name:'Bone Waffle Sweater',sub:'Heavyweight waffle knit · Varsity cobalt trim',img:'assets/garments/sweater-bone.webp',color:'Bone',price:40,left:19,sizes:['XS','S','M','L']},
-{id:'s3',cat:'Dog sweaters',name:'Tomato Varsity Sweater',sub:'Plush knit crewneck · Double sleeve stripe',img:'assets/garments/sweater-tomato.webp',color:'Tomato',price:44,left:8,sizes:['XS','S','M','L']},
+{id:'h1',cat:'Dog hoodies',name:'Cobalt Heavyweight Hoodie',sub:'Heavyweight fleece pullover · Cobalt blue 001',img:'assets/garments/hoodie-cobalt.webp',color:'Cobalt',price:44,left:14,sizes:['XS','S','M','L']},
+{id:'h2',cat:'Dog hoodies',name:'Bone Fleece Hoodie',sub:'Soft heavyweight fleece · Cobalt varsity trim',img:'assets/garments/hoodie-bone.webp',color:'Bone',price:42,left:19,sizes:['XS','S','M','L']},
+{id:'h3',cat:'Dog hoodies',name:'Tomato Varsity Hoodie',sub:'Heavyweight fleece hoodie · Double sleeve stripe',img:'assets/garments/hoodie-tomato.webp',color:'Tomato',price:46,left:8,sizes:['XS','S','M','L']},
 {id:'t1',cat:'Dog shirts',name:'001 Ringer Dog Shirt',sub:'Boxy heavyweight cotton · Cobalt ringer trim',img:'assets/garments/shirt-bone.webp',color:'Bone',price:26,left:27,sizes:['XS','S','M','L']},
 {id:'t2',cat:'Dog shirts',name:'Midnight Raglan Shirt',sub:'Washed ink cotton jersey · Tomato raglan sleeves',img:'assets/garments/shirt-ink.webp',color:'Ink',price:28,left:16,sizes:['XS','S','M','L']},
 {id:'t3',cat:'Dog shirts',name:'Park Stripe Dog Shirt',sub:'Yarn-dyed cobalt & bone stripe · Ribbed crew',img:'assets/garments/shirt-stripe.webp',color:'Cobalt',price:26,left:21,sizes:['XS','S','M','L']}];
 const st={};P.forEach(p=>st[p.id]={c:p.color,s:'S'});
-const cats=['All','Dog sweaters','Dog shirts'];let cat='All';
+const cats=['All','Dog hoodies','Dog shirts'];let cat='All';
 let activeIdx=1,inspecting=false;
 const filtered=()=>P.filter(p=>cat==='All'||p.cat===cat);
 const HANGER='<svg class="rs-hanger" viewBox="0 0 180 76" aria-hidden="true"><path d="M90 25V17c0-7.5 6-13 12.5-13 6 0 10.5 4.2 10.5 9.5 0 4.5-3.2 7.5-7 9" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><path d="M90 24L18 58c-5 2.4-4.5 9.5 1 11h142c5.5-1.5 6-8.6 1-11L90 24z" fill="currentColor"/><path d="M32 61h116" stroke="rgba(255,255,255,.16)" stroke-width="1.5" stroke-linecap="round"/></svg>';
